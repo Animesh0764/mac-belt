@@ -5,15 +5,14 @@ import MicMuteCore
 import SwiftUI
 
 /// One shortcut mutes your microphone in every app (Zoom, Meet, Discord…), with a
-/// "Muted" pill on screen so you always know. Replaces Mic Drop / MuteMe.
+/// "Muted" pill on screen so you always know.
 @MainActor
 public final class MicMuteGadget: Gadget {
     public static let info = GadgetInfo(
         id: "mic-mute",
         name: "Mic Mute",
         symbol: "mic.slash",
-        summary: "One shortcut mutes your mic in every app, with a big “Muted” sign so you always know.",
-        replaces: "Mic Drop, MuteMe"
+        summary: "One shortcut mutes your mic in every app, with a big “Muted” sign so you always know."
     )
 
     final class Model: ObservableObject {

@@ -18,7 +18,6 @@ public final class MyGadget: Gadget {
         name: "My Gadget",
         symbol: "sparkles",           // SF Symbol
         summary: "One sentence for the gallery card.",
-        replaces: "SomePaidApp",      // optional
         permissions: []               // e.g. [.accessibility]
     )
 

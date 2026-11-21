@@ -5,15 +5,14 @@ import ShelfCore
 import SwiftUI
 
 /// Shake the cursor while dragging files, and a shelf appears to park them on.
-/// Drag them out again wherever you want. Replaces Dropover / Yoink.
+/// Drag them out again wherever you want.
 @MainActor
 public final class ShelfGadget: Gadget {
     public static let info = GadgetInfo(
         id: "shelf",
         name: "Drop Shelf",
         symbol: "tray.and.arrow.down",
-        summary: "Shake the cursor while dragging files and a shelf appears. Park files there, drag them out later.",
-        replaces: "Dropover, Yoink"
+        summary: "Shake the cursor while dragging files and a shelf appears. Park files there, drag them out later."
     )
 
     final class Model: ObservableObject {

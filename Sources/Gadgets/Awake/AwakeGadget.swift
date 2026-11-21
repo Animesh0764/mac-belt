@@ -5,15 +5,14 @@ import Combine
 import SwiftUI
 
 /// Keep the Mac (and screen) awake: for a while, until turned off, while chosen apps run,
-/// optionally only on power. Replaces Amphetamine / Lungo / Caffeine.
+/// optionally only on power.
 @MainActor
 public final class AwakeGadget: Gadget {
     public static let info = GadgetInfo(
         id: "awake",
         name: "Awake",
         symbol: "sun.max",
-        summary: "Keep your Mac awake for a while, until you say stop, or while an app is running.",
-        replaces: "Amphetamine, Lungo"
+        summary: "Keep your Mac awake for a while, until you say stop, or while an app is running."
     )
 
     /// Settings the menu and the Settings page both edit.

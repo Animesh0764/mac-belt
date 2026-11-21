@@ -6,7 +6,6 @@ import TextGrabCore
 
 /// Drag a box anywhere on screen and the text inside it is on your clipboard.
 /// Works on images, videos, PDFs, error dialogs, screen shares. On-device OCR.
-/// Replaces TextSniper.
 @MainActor
 public final class TextGrabGadget: Gadget {
     public static let info = GadgetInfo(
@@ -14,7 +13,6 @@ public final class TextGrabGadget: Gadget {
         name: "Text Grab",
         symbol: "text.viewfinder",
         summary: "Drag a box over any text on screen, even in images or videos, and it's copied. Reads QR codes too.",
-        replaces: "TextSniper",
         permissions: [.screenRecording]
     )
 

@@ -18,13 +18,13 @@ Needs macOS 14+ and Xcode or the Command Line Tools (`xcode-select --install`).
 
 ## Gadgets
 
-| Gadget | In one line | Instead of |
-|---|---|---|
-| ☕ [Awake](#-awake) | Keep your Mac from sleeping, for as long as you want. | Amphetamine, Lungo |
-| 📋 [Clipboard](#-clipboard) | Clipboard history that wipes passwords and OTPs by itself. | Paste, Maccy |
-| 🎙 [Mic Mute](#-mic-mute) | One shortcut mutes your mic in every app. | Mic Drop, MuteMe |
-| 📥 [Drop Shelf](#-drop-shelf) | Shake while dragging files to park them on a shelf. | Dropover, Yoink |
-| 🔤 [Text Grab](#-text-grab) | Copy text from anything on screen, even images and videos. | TextSniper |
+| Gadget | In one line |
+|---|---|
+| ☕ [Awake](#-awake) | Keep your Mac from sleeping, for as long as you want. |
+| 📋 [Clipboard](#-clipboard) | Clipboard history that wipes passwords and OTPs by itself. |
+| 🎙 [Mic Mute](#-mic-mute) | One shortcut mutes your mic in every app. |
+| 📥 [Drop Shelf](#-drop-shelf) | Shake while dragging files to park them on a shelf. |
+| 🔤 [Text Grab](#-text-grab) | Copy text from anything on screen, even images and videos. |
 
 Turn gadgets on or off in **menu ▸ Gadgets…**. Each one's options live in its menu section and in **Settings**.
 

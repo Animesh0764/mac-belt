@@ -49,19 +49,16 @@ public struct GadgetInfo: Sendable {
     /// SF Symbol name.
     public let symbol: String
     public let summary: String
-    /// The paid/popular app it replaces, e.g. "Amphetamine". Shown on the card.
-    public let replaces: String?
     public let permissions: Set<Permission>
     public let minimumOS: OperatingSystemVersion
 
-    public init(id: String, name: String, symbol: String, summary: String, replaces: String? = nil,
+    public init(id: String, name: String, symbol: String, summary: String,
                 permissions: Set<Permission> = [],
                 minimumOS: OperatingSystemVersion = OperatingSystemVersion(majorVersion: 14, minorVersion: 0, patchVersion: 0)) {
         self.id = id
         self.name = name
         self.symbol = symbol
         self.summary = summary
-        self.replaces = replaces
         self.permissions = permissions
         self.minimumOS = minimumOS
     }

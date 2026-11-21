@@ -13,7 +13,6 @@ public final class ClipboardGadget: Gadget {
         name: "Clipboard",
         symbol: "doc.on.clipboard",
         summary: "Searchable clipboard history. OTPs, API keys and passwords wipe themselves after 60 seconds.",
-        replaces: "Paste, Maccy",
         permissions: [.pasteboard]
     )
 
