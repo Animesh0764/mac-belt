@@ -81,6 +81,9 @@ public protocol Gadget: AnyObject {
     /// Called when the user switches the gadget on, or at launch if it was on.
     func start() throws
     func stop()
+    /// Called after `stop()` when the user switches the gadget off, but not when the app quits.
+    /// For undoing changes that should outlive a quit but not the gadget, like system settings.
+    func switchedOff()
     /// Items shown under the gadget's heading in the Mac Belt menu.
     /// Called every time the menu opens, so it can show live state.
     func menuItems() -> [NSMenuItem]
@@ -90,6 +93,7 @@ public protocol Gadget: AnyObject {
 
 public extension Gadget {
     func settingsView() -> AnyView? { nil }
+    func switchedOff() {}
 }
 
 /// Thrown from `start()` when a gadget can't run; the message is shown to the user.

@@ -25,6 +25,7 @@ Needs macOS 14+ and Xcode or the Command Line Tools (`xcode-select --install`).
 | 🎙 [Mic Mute](#-mic-mute) | One shortcut mutes your mic in every app. |
 | 📥 [Drop Shelf](#-drop-shelf) | Shake while dragging files to park them on a shelf. |
 | 🔤 [Text Grab](#-text-grab) | Copy text from anything on screen, even images and videos. |
+| 🎚 [Switches](#-switches) | One-click versions of handy Terminal tweaks, plus a busy-port finder. |
 
 Turn gadgets on or off in **menu ▸ Gadgets…**. Each one's options live in its menu section and in **Settings**.
 
@@ -94,6 +95,24 @@ Turn gadgets on or off in **menu ▸ Gadgets…**. Each one's options live in it
 
 **Permissions:** *Screen Recording*, so Mac Belt can see what's inside the box. The frozen screenshot stays in memory and is never saved.
 
+### 🎚 Switches
+
+**What it is:** The macOS settings that normally need a Terminal command, as switches with a tick, plus a list of programs using a port and a few fixes for when something gets stuck. Nothing is permanent: Mac Belt remembers how each setting was before you first changed it, and switching the gadget off puts everything back exactly as it was.
+
+**How to use it**
+- **Hide Desktop Icons**: a clean desktop for screen sharing and recordings. Your files stay where they are.
+- **Show Hidden Files**: dotfiles and hidden folders show up in every Finder window.
+- **Show All File Extensions**: `report.pdf` instead of `report`.
+- **Show Full Path in Finder**: the window title shows the whole path, like `/Users/you/Projects/app`.
+- **Hold a Key to Repeat It**: holding a key repeats it instead of showing the accent popup. Applies to apps you open afterwards.
+- **Ports in Use** lists programs listening on a port, like a dev server on 3000 or a database on 5432. Open or copy `localhost:<port>`, or **Stop** the program (**Force Stop** if it's stuck). macOS's own services aren't listed.
+- **Fixes ▸ Restart Finder / Dock / Menu Bar** for when one of them freezes or an icon goes missing. Each one reopens by itself.
+- **Fixes ▸ Fix "App Is Damaged"…**: pick an app macOS refuses to open because it was downloaded from the internet, and Mac Belt removes the download quarantine flag. Only for apps you trust. It asks for your password only if the app needs it.
+- Finder restarts for a second when a Finder setting changes. That's how macOS applies them.
+- **Settings ▸ Put Everything Back** undoes all your changes at once. Quitting Mac Belt keeps your settings as they are.
+
+**Permissions:** none. Your password only for the "App Is Damaged" fix, and only when macOS needs it.
+
 ## Install
 
 ### From source (recommended)
@@ -149,6 +168,7 @@ macOS 15.4+ asks before an app reads the clipboard in the background. After the 
 - Everything runs on your Mac. Mac Belt makes **no network requests**.
 - Clipboard history stays in `~/Library/Application Support/MacBelt/clipboard.sqlite` (readable only by you). Detected secrets live in memory only.
 - Text Grab reads text on your Mac; its screenshot is never saved to disk.
+- Switches changes a macOS setting only when you click it, and keeps the original value in its settings file so it can put it back.
 - No analytics, no crash reporting, no account.
 - Settings are plain JSON in `~/Library/Application Support/MacBelt/`. Read them, edit them, delete them.
 - Each gadget asks for a permission only when you switch it on, and the gallery shows which permissions each gadget needs.

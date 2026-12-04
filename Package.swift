@@ -38,9 +38,15 @@ let package = Package(
         .target(name: "TextGrabCore"),
         .target(name: "TextGrabGadget", dependencies: ["BeltKit", "TextGrabCore"], path: "Sources/Gadgets/TextGrab"),
 
+        // ── Switches ──────────────────────────────────────────────────────────
+        // Which settings, how to undo them, reading the port list. No AppKit.
+        .target(name: "SwitchesCore"),
+        .target(name: "SwitchesGadget", dependencies: ["BeltKit", "SwitchesCore"], path: "Sources/Gadgets/Switches"),
+
         // The menu bar app: status item, gallery, settings, support window.
         .executableTarget(name: "MacBeltApp",
-                          dependencies: ["BeltKit", "AwakeGadget", "ClipboardGadget", "MicMuteGadget", "ShelfGadget", "TextGrabGadget"]),
+                          dependencies: ["BeltKit", "AwakeGadget", "ClipboardGadget", "MicMuteGadget", "ShelfGadget", "TextGrabGadget",
+                                         "SwitchesGadget"]),
 
         .testTarget(name: "BeltKitTests", dependencies: ["BeltKit"]),
         .testTarget(name: "AwakeCoreTests", dependencies: ["AwakeCore"]),
@@ -50,5 +56,6 @@ let package = Package(
         .testTarget(name: "MicMuteTests", dependencies: ["MicMuteGadget", "MicMuteCore", "BeltKit"]),
         .testTarget(name: "ShelfTests", dependencies: ["ShelfGadget", "ShelfCore", "BeltKit"]),
         .testTarget(name: "TextGrabTests", dependencies: ["TextGrabGadget", "TextGrabCore", "BeltKit"]),
+        .testTarget(name: "SwitchesTests", dependencies: ["SwitchesGadget", "SwitchesCore", "BeltKit"]),
     ]
 )

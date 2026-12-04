@@ -122,7 +122,9 @@ final class FakeGadget: Gadget {
     static var failStart = false
     static var started = 0
     static var stopped = 0
+    static var switchedOffCount = 0
     init(context: GadgetContext) {}
+    func switchedOff() { Self.switchedOffCount += 1 }
     func start() throws {
         if Self.failStart { throw GadgetError("nope") }
         Self.started += 1
@@ -140,6 +142,7 @@ final class GadgetRegistryTests: XCTestCase {
         FakeGadget.failStart = false
         FakeGadget.started = 0
         FakeGadget.stopped = 0
+        FakeGadget.switchedOffCount = 0
     }
 
     override func tearDown() async throws {
@@ -203,6 +206,17 @@ final class GadgetRegistryTests: XCTestCase {
         r.stopAll()
         XCTAssertFalse(r.isRunning("fake"))
         XCTAssertTrue(r.isEnabled("fake"), "quitting the app doesn't switch gadgets off")
+        XCTAssertEqual(FakeGadget.switchedOffCount, 0, "quitting isn't switching off")
+    }
+
+    func testSwitchingOffTellsTheGadget() {
+        let r = makeRegistry()
+        r.setEnabled("fake", true)
+        r.setEnabled("fake", false)
+        XCTAssertEqual(FakeGadget.stopped, 1)
+        XCTAssertEqual(FakeGadget.switchedOffCount, 1)
+        r.setEnabled("fake", false)
+        XCTAssertEqual(FakeGadget.switchedOffCount, 1, "only a running gadget is told")
     }
 }
 

@@ -82,7 +82,10 @@ public final class GadgetRegistry {
             if !ok { state.enabledGadgets.removeAll { $0 == id } }
         } else {
             state.enabledGadgets.removeAll { $0 == id }
-            stop(id)
+            if let gadget = running.removeValue(forKey: id) {
+                gadget.stop()
+                gadget.switchedOff()
+            }
         }
         persist()
         onChange?()

@@ -3,6 +3,7 @@ import ClipboardGadget
 import MicMuteGadget
 import ShelfGadget
 import TextGrabGadget
+import SwitchesGadget
 import BeltKit
 
 /// Every gadget, in menu order. Adding a gadget = add its target to Package.swift and one line here.
@@ -14,6 +15,7 @@ enum Gadgets {
         MicMuteGadget.self,
         ShelfGadget.self,
         TextGrabGadget.self,
+        SwitchesGadget.self,
     ]
 
     /// Switched on at first launch. Only gadgets that need no permissions.
