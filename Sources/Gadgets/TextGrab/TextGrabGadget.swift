@@ -33,6 +33,8 @@ public final class TextGrabGadget: Gadget {
     // Injected by tests (no screen, no clipboard).
     var capturer: RegionCapturer = FreezeFramePicker()
     var recognizer: TextRecognizer = VisionRecognizer()
+    /// e.g. "Version 27.0.1 (Build 26A434)".
+    var osBuild = ProcessInfo.processInfo.operatingSystemVersionString
     var hasPermission: () -> Bool = { CGPreflightScreenCaptureAccess() }
     /// Shows the system prompt (first time) or opens System Settings.
     lazy var openPermission: (_ firstTime: Bool) -> Void = { [weak self] first in
@@ -89,7 +91,9 @@ public final class TextGrabGadget: Gadget {
         let s = model.settings
         do {
             guard let image = try await capturer.capture() else { return }  // Esc: say nothing
-            let result = try await recognizer.recognize(image, readCodes: s.readCodes)
+            let skip = s.newestModelTroubleOnBuild == osBuild
+            let result = try await recognizer.recognize(image, readCodes: s.readCodes, skipNewestModel: skip)
+            if result.newestModelTrouble, !skip { model.settings.newestModelTroubleOnBuild = osBuild }
             let text = TextLayout.text(from: result.lines, keepLineBreaks: s.keepLineBreaks)
             let message = TextLayout.summary(text: text, codes: result.codes)
             let clip = TextLayout.clipboardText(text: text, codes: result.codes)

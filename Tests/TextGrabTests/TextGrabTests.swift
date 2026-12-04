@@ -89,9 +89,28 @@ final class VisionRecognizerTests: XCTestCase {
 
     func testReadsRenderedText() async throws {
         let image = render(["Mac Belt grabs text", "straight off the screen"])
-        let result = try await VisionRecognizer().recognize(image, readCodes: false)
+        let result = try await VisionRecognizer().recognize(image, readCodes: false, skipNewestModel: false)
         let text = TextLayout.text(from: result.lines, keepLineBreaks: true)
         XCTAssertEqual(text, "Mac Belt grabs text\nstraight off the screen")
+    }
+
+    func testLastResortModelReadsText() throws {
+        // The newer models can fail on some macOS builds (that's what the fallback is for);
+        // the fast one is the last resort, so it has to work.
+        let image = render(["Mac Belt grabs text", "straight off the screen"])
+        let result = try VisionRecognizer.run(image, readCodes: false, model: .fast)
+        XCTAssertEqual(TextLayout.text(from: result.lines, keepLineBreaks: true), "Mac Belt grabs text\nstraight off the screen")
+    }
+
+    func testFallsBackWhenTheNewestModelMisbehaves() throws {
+        let image = render(["Mac Belt grabs text"])
+        // Several calls in one process: on a broken build the second newest-model call fails.
+        for _ in 0..<3 {
+            let result = try VisionRecognizer.recognizeNow(image, readCodes: false, skipNewestModel: false)
+            XCTAssertEqual(TextLayout.text(from: result.lines, keepLineBreaks: true), "Mac Belt grabs text")
+        }
+        let skipped = try VisionRecognizer.recognizeNow(image, readCodes: false, skipNewestModel: true)
+        XCTAssertFalse(skipped.newestModelTrouble)
     }
 
     func testReadsQRCode() async throws {
@@ -102,9 +121,9 @@ final class VisionRecognizerTests: XCTestCase {
         // Quiet zone so the detector is happy.
         let padded = qr.composited(over: CIImage(color: .white).cropped(to: qr.extent.insetBy(dx: -40, dy: -40)))
         let image = CIContext().createCGImage(padded, from: padded.extent)!
-        let result = try await VisionRecognizer().recognize(image, readCodes: true)
+        let result = try await VisionRecognizer().recognize(image, readCodes: true, skipNewestModel: false)
         XCTAssertEqual(result.codes, [payload])
-        let off = try await VisionRecognizer().recognize(image, readCodes: false)
+        let off = try await VisionRecognizer().recognize(image, readCodes: false, skipNewestModel: false)
         XCTAssertEqual(off.codes, [])
     }
 }
@@ -120,10 +139,13 @@ private struct FakeCapturer: RegionCapturer {
     }
 }
 
-private struct FakeRecognizer: TextRecognizer {
+private final class FakeRecognizer: TextRecognizer, @unchecked Sendable {
     var result: OCRResult
-    func recognize(_ image: CGImage, readCodes: Bool) async throws -> OCRResult {
-        readCodes ? result : OCRResult(lines: result.lines, codes: [])
+    var skips: [Bool] = []
+    init(result: OCRResult) { self.result = result }
+    func recognize(_ image: CGImage, readCodes: Bool, skipNewestModel: Bool) async throws -> OCRResult {
+        skips.append(skipNewestModel)
+        return readCodes ? result : OCRResult(lines: result.lines, codes: [], newestModelTrouble: result.newestModelTrouble)
     }
 }
 
@@ -143,7 +165,7 @@ final class TextGrabGadgetTests: XCTestCase {
         try? FileManager.default.removeItem(at: dir)
     }
 
-    private static let blank: CGImage = {
+    nonisolated private static let blank: CGImage = {
         let ctx = CGContext(data: nil, width: 4, height: 4, bitsPerComponent: 8, bytesPerRow: 0,
                             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         return ctx.makeImage()!
@@ -229,6 +251,22 @@ final class TextGrabGadgetTests: XCTestCase {
         XCTAssertEqual(asked, [true, false], "second time opens System Settings")
         XCTAssertTrue(g.lastMessage?.contains("Quit and reopen") ?? false)
         XCTAssertEqual(copied, [])
+        g.stop()
+    }
+
+    func testRemembersNewestModelTroubleUntilMacOSUpdates() async throws {
+        let g = try makeGadget(result: OCRResult(lines: [RecognizedLine("hi", x: 0, y: 0)], codes: [],
+                                                 newestModelTrouble: true))
+        let fake = try XCTUnwrap(g.recognizer as? FakeRecognizer)
+        g.osBuild = "Version 27.0.1 (Build 26A434)"
+        try g.start()
+        await g.grabNow()
+        XCTAssertEqual(copied, ["hi"], "the grab itself still works")
+        await g.grabNow()
+        XCTAssertEqual(fake.skips, [false, true], "second grab goes straight to the older model")
+        g.osBuild = "Version 27.2.1 (Build 26B131)"
+        await g.grabNow()
+        XCTAssertEqual(fake.skips.last, false, "after a macOS update it tries the newest again")
         g.stop()
     }
 
