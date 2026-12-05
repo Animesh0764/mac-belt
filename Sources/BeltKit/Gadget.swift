@@ -8,6 +8,7 @@ public enum Permission: Hashable, Sendable, CustomStringConvertible {
     case screenRecording
     case systemAudioRecording
     case microphone
+    case camera
     case fullDiskAccess
     /// "Paste from Other Apps" (macOS 15.4+): reading the clipboard in the background.
     case pasteboard
@@ -19,6 +20,7 @@ public enum Permission: Hashable, Sendable, CustomStringConvertible {
         case .screenRecording: return "Screen Recording"
         case .systemAudioRecording: return "System Audio Recording"
         case .microphone: return "Microphone"
+        case .camera: return "Camera"
         case .fullDiskAccess: return "Full Disk Access"
         case .pasteboard: return "Paste from Other Apps"
         case .automation(let id): return "Automation (\(id))"
@@ -32,6 +34,7 @@ public enum Permission: Hashable, Sendable, CustomStringConvertible {
         case .accessibility: anchor = "Privacy_Accessibility"
         case .screenRecording, .systemAudioRecording: anchor = "Privacy_ScreenCapture"
         case .microphone: anchor = "Privacy_Microphone"
+        case .camera: anchor = "Privacy_Camera"
         case .fullDiskAccess: anchor = "Privacy_AllFiles"
         case .automation: anchor = "Privacy_Automation"
         // No documented anchor for "Paste from Other Apps"; open Privacy & Security.

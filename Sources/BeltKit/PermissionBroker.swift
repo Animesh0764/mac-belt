@@ -21,8 +21,8 @@ public final class PermissionBroker {
             return AXIsProcessTrusted() ? .granted : .notGranted
         case .screenRecording:
             return CGPreflightScreenCaptureAccess() ? .granted : .notGranted
-        case .microphone:
-            switch AVCaptureDevice.authorizationStatus(for: .audio) {
+        case .microphone, .camera:
+            switch AVCaptureDevice.authorizationStatus(for: permission == .camera ? .video : .audio) {
             case .authorized: return .granted
             case .notDetermined: return .unknown
             default: return .notGranted
@@ -49,6 +49,8 @@ public final class PermissionBroker {
             _ = CGRequestScreenCaptureAccess()
         case .microphone:
             AVCaptureDevice.requestAccess(for: .audio) { _ in }
+        case .camera:
+            AVCaptureDevice.requestAccess(for: .video) { _ in }
         case .systemAudioRecording, .fullDiskAccess, .automation, .pasteboard:
             openSettings(permission)
         }

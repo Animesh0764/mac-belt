@@ -43,10 +43,15 @@ let package = Package(
         .target(name: "SwitchesCore"),
         .target(name: "SwitchesGadget", dependencies: ["BeltKit", "SwitchesCore"], path: "Sources/Gadgets/Switches"),
 
+        // ── Mirror ────────────────────────────────────────────────────────────
+        // Settings and where the mirror goes. No AppKit, no camera.
+        .target(name: "MirrorCore"),
+        .target(name: "MirrorGadget", dependencies: ["BeltKit", "MirrorCore"], path: "Sources/Gadgets/Mirror"),
+
         // The menu bar app: status item, gallery, settings, support window.
         .executableTarget(name: "MacBeltApp",
                           dependencies: ["BeltKit", "AwakeGadget", "ClipboardGadget", "MicMuteGadget", "ShelfGadget", "TextGrabGadget",
-                                         "SwitchesGadget"]),
+                                         "SwitchesGadget", "MirrorGadget"]),
 
         .testTarget(name: "BeltKitTests", dependencies: ["BeltKit"]),
         .testTarget(name: "AwakeCoreTests", dependencies: ["AwakeCore"]),
@@ -57,5 +62,6 @@ let package = Package(
         .testTarget(name: "ShelfTests", dependencies: ["ShelfGadget", "ShelfCore", "BeltKit"]),
         .testTarget(name: "TextGrabTests", dependencies: ["TextGrabGadget", "TextGrabCore", "BeltKit"]),
         .testTarget(name: "SwitchesTests", dependencies: ["SwitchesGadget", "SwitchesCore", "BeltKit"]),
+        .testTarget(name: "MirrorTests", dependencies: ["MirrorGadget", "MirrorCore", "BeltKit"]),
     ]
 )

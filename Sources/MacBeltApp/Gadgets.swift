@@ -4,6 +4,7 @@ import MicMuteGadget
 import ShelfGadget
 import TextGrabGadget
 import SwitchesGadget
+import MirrorGadget
 import BeltKit
 
 /// Every gadget, in menu order. Adding a gadget = add its target to Package.swift and one line here.
@@ -15,6 +16,7 @@ enum Gadgets {
         MicMuteGadget.self,
         ShelfGadget.self,
         TextGrabGadget.self,
+        MirrorGadget.self,
         SwitchesGadget.self,
     ]
 

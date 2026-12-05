@@ -25,6 +25,7 @@ Needs macOS 14+ and Xcode or the Command Line Tools (`xcode-select --install`).
 | 🎙 [Mic Mute](#-mic-mute) | One shortcut mutes your mic in every app. |
 | 📥 [Drop Shelf](#-drop-shelf) | Shake while dragging files to park them on a shelf. |
 | 🔤 [Text Grab](#-text-grab) | Copy text from anything on screen, even images and videos. |
+| 🪞 [Mirror](#-mirror) | Check how you look before a call, with one shortcut. |
 | 🎚 [Switches](#-switches) | One-click versions of handy Terminal tweaks, plus a busy-port finder. |
 
 Turn gadgets on or off in **menu ▸ Gadgets…**. Each one's options live in its menu section and in **Settings**.
@@ -94,6 +95,19 @@ Turn gadgets on or off in **menu ▸ Gadgets…**. Each one's options live in it
 - **Options ▸ Read QR codes and barcodes** can be turned off.
 
 **Permissions:** *Screen Recording*, so Mac Belt can see what's inside the box. The frozen screenshot stays in memory and is never saved.
+
+### 🪞 Mirror
+
+**What it is:** A small mirror that shows your camera, so you can check your hair, lighting and background before a call without opening a video app. The camera is on only while the mirror is showing.
+
+**How to use it**
+- Press **⌃⌥C** (or **Show Mirror** in the menu). The mirror appears in the top-right corner, just under the menu bar.
+- Click anywhere else, press **Esc**, or press **⌃⌥C** again to close it. The camera turns off straight away.
+- Drag the mirror to move it.
+- **Camera** picks which camera to show, if you have more than one (an iPhone through Continuity Camera, an external webcam).
+- **Options**: small, medium or large; rounded rectangle or circle; **Mirror the Image** (on by default, so it looks like a real mirror); **Close When I Click Elsewhere** (off keeps it on screen until you close it).
+
+**Permissions:** *Camera*. The video stays in the mirror: nothing is recorded or saved.
 
 ### 🎚 Switches
 
@@ -168,6 +182,7 @@ macOS 15.4+ asks before an app reads the clipboard in the background. After the 
 - Everything runs on your Mac. Mac Belt makes **no network requests**.
 - Clipboard history stays in `~/Library/Application Support/MacBelt/clipboard.sqlite` (readable only by you). Detected secrets live in memory only.
 - Text Grab reads text on your Mac; its screenshot is never saved to disk.
+- Mirror turns the camera on only while the mirror is showing, and never records.
 - Switches changes a macOS setting only when you click it, and keeps the original value in its settings file so it can put it back.
 - No analytics, no crash reporting, no account.
 - Settings are plain JSON in `~/Library/Application Support/MacBelt/`. Read them, edit them, delete them.
