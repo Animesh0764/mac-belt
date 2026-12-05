@@ -37,8 +37,18 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         if running.isEmpty {
             menu.addItem(BeltMenuItem.label("No gadgets are on"))
         }
-        for gadget in running {
-            let info = type(of: gadget).info
+        let sections = running.map { (type(of: $0).info, $0.menuItems()) }
+        let screenHeight = (item.button?.window?.screen ?? NSScreen.main)?.visibleFrame.height ?? 800
+        let compact = MenuLayout.shouldCompact(itemsPerGadget: sections.map(\.1.count), fixedRows: 4,
+                                               screenHeight: screenHeight)
+        if compact {
+            // One row per gadget; its items are one hover away.
+            for (info, items) in sections {
+                menu.addItem(BeltMenuItem(info.name, symbol: info.symbol, submenu: items))
+            }
+            if !sections.isEmpty { menu.addItem(.separator()) }
+        }
+        for (info, items) in sections where !compact {
             let header = NSMenuItem()
             header.attributedTitle = NSAttributedString(
                 string: info.name.uppercased(),
@@ -46,7 +56,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
                              .foregroundColor: NSColor.secondaryLabelColor])
             header.isEnabled = false
             menu.addItem(header)
-            gadget.menuItems().forEach(menu.addItem)
+            items.forEach(menu.addItem)
             menu.addItem(.separator())
         }
         if running.isEmpty { menu.addItem(.separator()) }

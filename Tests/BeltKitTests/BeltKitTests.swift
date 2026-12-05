@@ -233,3 +233,20 @@ final class ToastLayoutTests: XCTestCase {
         }
     }
 }
+
+final class MenuLayoutTests: XCTestCase {
+    func testFewGadgetsStayInline() {
+        XCTAssertFalse(MenuLayout.shouldCompact(itemsPerGadget: [4, 3], fixedRows: 4, screenHeight: 875))
+    }
+
+    func testManyGadgetsCollapseIntoSubmenus() {
+        // Seven gadgets with 4–8 items each don't fit comfortably on a laptop screen.
+        XCTAssertTrue(MenuLayout.shouldCompact(itemsPerGadget: [4, 5, 3, 4, 3, 8, 3], fixedRows: 4, screenHeight: 875))
+        XCTAssertFalse(MenuLayout.shouldCompact(itemsPerGadget: [4, 5, 3, 4, 3, 8, 3], fixedRows: 4, screenHeight: 2000),
+                       "a tall external display has room")
+    }
+
+    func testNoGadgets() {
+        XCTAssertFalse(MenuLayout.shouldCompact(itemsPerGadget: [], fixedRows: 4, screenHeight: 400))
+    }
+}

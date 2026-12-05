@@ -33,3 +33,26 @@ public final class BeltMenuItem: NSMenuItem {
 
     @objc private func fire() { handler?() }
 }
+
+/// Whether the Mac Belt menu shows each gadget's items inline under a heading (roomy), or
+/// collapses each gadget into one row with a submenu (compact). A native menu can't be given
+/// a maximum height: it only scrolls once it hits the bottom of the screen, which is easy to
+/// miss. So when the full menu wouldn't fit comfortably, we go compact.
+public enum MenuLayout {
+    /// Approximate heights of menu rows, in points.
+    static let rowHeight: CGFloat = 22
+    static let headerHeight: CGFloat = 20
+    static let separatorHeight: CGFloat = 11
+    /// The full menu may use up to this share of the screen's height.
+    static let maxShare: CGFloat = 0.75
+
+    /// `itemsPerGadget`: how many rows each running gadget would add (separators count too).
+    /// `fixedRows`: the rows that are always there (Gadgets…, Settings…, Quit…).
+    public static func shouldCompact(itemsPerGadget: [Int], fixedRows: Int, screenHeight: CGFloat) -> Bool {
+        let gadgets = itemsPerGadget.reduce(CGFloat(0)) { sum, n in
+            sum + headerHeight + CGFloat(n) * rowHeight + separatorHeight
+        }
+        let total = gadgets + CGFloat(fixedRows) * rowHeight + separatorHeight
+        return total > screenHeight * maxShare
+    }
+}
