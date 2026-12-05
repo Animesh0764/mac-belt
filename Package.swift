@@ -48,10 +48,15 @@ let package = Package(
         .target(name: "MirrorCore"),
         .target(name: "MirrorGadget", dependencies: ["BeltKit", "MirrorCore"], path: "Sources/Gadgets/Mirror"),
 
+        // ── Convert ───────────────────────────────────────────────────────────
+        // What each kind of file can become, output names, the options ring. No AppKit.
+        .target(name: "ConvertCore"),
+        .target(name: "ConvertGadget", dependencies: ["BeltKit", "ConvertCore"], path: "Sources/Gadgets/Convert"),
+
         // The menu bar app: status item, gallery, settings, support window.
         .executableTarget(name: "MacBeltApp",
                           dependencies: ["BeltKit", "AwakeGadget", "ClipboardGadget", "MicMuteGadget", "ShelfGadget", "TextGrabGadget",
-                                         "SwitchesGadget", "MirrorGadget"]),
+                                         "SwitchesGadget", "MirrorGadget", "ConvertGadget"]),
 
         .testTarget(name: "BeltKitTests", dependencies: ["BeltKit"]),
         .testTarget(name: "AwakeCoreTests", dependencies: ["AwakeCore"]),
@@ -63,5 +68,6 @@ let package = Package(
         .testTarget(name: "TextGrabTests", dependencies: ["TextGrabGadget", "TextGrabCore", "BeltKit"]),
         .testTarget(name: "SwitchesTests", dependencies: ["SwitchesGadget", "SwitchesCore", "BeltKit"]),
         .testTarget(name: "MirrorTests", dependencies: ["MirrorGadget", "MirrorCore", "BeltKit"]),
+        .testTarget(name: "ConvertTests", dependencies: ["ConvertGadget", "ConvertCore", "BeltKit"]),
     ]
 )

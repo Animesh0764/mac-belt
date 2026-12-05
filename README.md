@@ -25,6 +25,7 @@ Needs macOS 14+ and Xcode or the Command Line Tools (`xcode-select --install`).
 | 🎙 [Mic Mute](#-mic-mute) | One shortcut mutes your mic in every app. |
 | 📥 [Drop Shelf](#-drop-shelf) | Shake while dragging files to park them on a shelf. |
 | 🔤 [Text Grab](#-text-grab) | Copy text from anything on screen, even images and videos. |
+| 🔁 [Convert](#-convert) | Drop a file on a floating button to convert, compress or pull the text out. |
 | 🪞 [Mirror](#-mirror) | Check how you look before a call, with one shortcut. |
 | 🎚 [Switches](#-switches) | One-click versions of handy Terminal tweaks, plus a busy-port finder. |
 
@@ -95,6 +96,21 @@ Turn gadgets on or off in **menu ▸ Gadgets…**. Each one's options live in it
 - **Options ▸ Read QR codes and barcodes** can be turned off.
 
 **Permissions:** *Screen Recording*, so Mac Belt can see what's inside the box. The frozen screenshot stays in memory and is never saved.
+
+### 🔁 Convert
+
+**What it is:** A small floating **Convert** button. Drop files on it and the options for those files fan out around it. Results are saved next to the originals, which are never changed. Everything happens on your Mac: nothing is uploaded.
+
+**How to use it**
+- **Drop files on the button**, or click it to choose files. Then click an option.
+- **Images** (JPG, PNG, HEIC, TIFF, GIF, AVIF, WebP, BMP): convert to **JPG, PNG, HEIC, TIFF, GIF or AVIF**; **PDF** puts all of them into one PDF; **Compress** makes them smaller (at most 2560 px on the long side, 60% quality).
+- **PDFs**: **Text** saves the text as a `.txt` file. Scanned pages are read too, using Apple's on-device text recognition.
+- **Videos** (MOV, MP4, M4V): **MP4** converts it; **Compress** makes it smaller (HEVC, at most 1080p); **Audio** saves just the sound as `.m4a`.
+- Drag the button to move it. Click outside the options to cancel.
+- New files get a new name (`photo.jpg`, `photo 2.jpg`, `photo (compressed).jpg`), so nothing is ever overwritten. **Show Last Result in Finder** in the menu takes you to them.
+- **Show Convert Button** in the menu hides or shows the button. **Convert Files…** works without it.
+
+**Permissions:** none.
 
 ### 🪞 Mirror
 
@@ -182,6 +198,7 @@ macOS 15.4+ asks before an app reads the clipboard in the background. After the 
 - Everything runs on your Mac. Mac Belt makes **no network requests**.
 - Clipboard history stays in `~/Library/Application Support/MacBelt/clipboard.sqlite` (readable only by you). Detected secrets live in memory only.
 - Text Grab reads text on your Mac; its screenshot is never saved to disk.
+- Convert works on your Mac only, and never changes or overwrites the original files.
 - Mirror turns the camera on only while the mirror is showing, and never records.
 - Switches changes a macOS setting only when you click it, and keeps the original value in its settings file so it can put it back.
 - No analytics, no crash reporting, no account.
