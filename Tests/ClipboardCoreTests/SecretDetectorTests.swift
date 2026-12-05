@@ -96,8 +96,10 @@ final class SecretDetectorTests: XCTestCase {
     // MARK: Generic tokens
 
     func testRandomTokenIsSecret() {
-        XCTAssertEqual(SecretDetector.detect(Fake.chars(32))?.kind, .token)
-        XCTAssertEqual(SecretDetector.detect(Fake.chars(40, from: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"))?.kind, .token)
+        // Fixed strings: random ones sometimes came out with fewer than two digits, which
+        // the detector rightly doesn't treat as a token, so the test failed now and then.
+        XCTAssertEqual(SecretDetector.detect("k7Qm2ZxP9vLr4TbN8wYc3HdJ6sFg5AeU")?.kind, .token)
+        XCTAssertEqual(SecretDetector.detect("Xq3_Lm9-Rt7vB2nK8pW4zYc6Hd1Jf5Gs0aE-uQ_i")?.kind, .token)
     }
 
     func testOrdinaryThingsAreNotSecrets() {
