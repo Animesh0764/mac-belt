@@ -248,6 +248,13 @@ final class SwitchesGadgetTests: XCTestCase {
         XCTAssertTrue(g.lastMessage?.contains("reopen apps") ?? false)
     }
 
+    func testHoldToRepeatExplainsWhenItApplies() throws {
+        let g = try makeGadget()
+        let titles = g.menuItems().map(\.title)
+        let i = try XCTUnwrap(titles.firstIndex(of: "Hold a Key to Repeat It"))
+        XCTAssertEqual(titles[i + 1], "Works in apps you open after switching it")
+    }
+
     func testSettingTheSameStateDoesNothing() throws {
         let g = try makeGadget()
         g.set(.showHiddenFiles, on: false)

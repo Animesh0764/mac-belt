@@ -185,9 +185,13 @@ public final class SwitchesGadget: Gadget {
     // MARK: - Menu
 
     public func menuItems() -> [NSMenuItem] {
-        var items: [NSMenuItem] = SystemSwitch.all.map { sw in
+        var items: [NSMenuItem] = []
+        for sw in SystemSwitch.all {
             let on = isOn(sw)
-            return BeltMenuItem(sw.title, checked: on) { [weak self] in self?.set(sw, on: !on) }
+            items.append(BeltMenuItem(sw.title, checked: on) { [weak self] in self?.set(sw, on: !on) })
+            if sw.after == .reopenApps {
+                items.append(BeltMenuItem.label("Works in apps you open after switching it"))
+            }
         }
         items.append(BeltMenuItem("Ports in Use", symbol: "network", submenu: portMenu()))
         var fixes: [NSMenuItem] = RestartTarget.allCases.map { t in
