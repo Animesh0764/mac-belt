@@ -25,6 +25,8 @@ public final class MirrorGadget: Gadget {
 
     let model: Model
     private let context: GadgetContext
+    /// Edges' corners can ask for this gadget's main action.
+    private var quickAction: EventBus.Subscription?
     private var hotkey: HotkeyCenter.Registration?
     private var settingsSink: AnyCancellable?
     private var running = false
@@ -60,9 +62,12 @@ public final class MirrorGadget: Gadget {
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.settingsChanged(new) } }
         }
         registerHotkey()
+        quickAction = context.events.on(.quickAction(Self.info.id)) { [weak self] _ in self?.toggle() }
     }
 
     public func stop() {
+        quickAction?.cancel()
+        quickAction = nil
         running = false
         close()
         window.onDismiss = nil

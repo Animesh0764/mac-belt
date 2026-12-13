@@ -27,6 +27,7 @@ Needs macOS 14+ and Xcode or the Command Line Tools (`xcode-select --install`).
 | 🔤 [Text Grab](#-text-grab) | Copy text from anything on screen, even images and videos. |
 | 🔁 [Convert](#-convert) | Drop a file on a floating button to convert, compress or pull the text out. |
 | 🪞 [Mirror](#-mirror) | Check how you look before a call, with one shortcut. |
+| 🖐 [Edges](#-edges) | Slide along the trackpad's edges for volume, brightness and seeking; hold a corner to start a gadget. |
 | 🎚 [Switches](#-switches) | One-click versions of handy Terminal tweaks, plus a busy-port finder. |
 
 Turn gadgets on or off in **menu ▸ Gadgets…**. Each one's options live in its menu section and in **Settings**.
@@ -125,6 +126,32 @@ Turn gadgets on or off in **menu ▸ Gadgets…**. Each one's options live in it
 
 **Permissions:** *Camera*. The video stays in the mirror: nothing is recorded or saved.
 
+### 🖐 Edges
+
+**What it is:** The edges of your trackpad become sliders and its corners become buttons. Put two fingers right at an edge and slide along it.
+
+**How to use it**
+
+| Where | Two fingers… | Does (by default) |
+|---|---|---|
+| Right edge | slide up / down | Volume |
+| Left edge | slide up / down | Screen brightness |
+| Top edge | slide right / left | Keyboard backlight |
+| Bottom edge | slide right / left | Seek forward / back in a video or song |
+| Top-left corner | hold still for a moment | Text Grab |
+| Top-right corner | hold | Mirror |
+| Bottom-left corner | hold | Clipboard history |
+| Bottom-right corner | hold | Play / pause |
+
+- A small slider shows up by that edge of the screen, and the trackpad ticks every 5% (with a firmer bump at 0 and 100).
+- Pick what each edge and corner does in the menu (**Edges** and **Corners**) or in **Settings**. Edges can also do mic level, switch tabs, undo/redo, zoom, or nothing. Corners can also open Convert or Drop Shelf, toggle Awake or Mic Mute, mute the sound, lock the screen, or open Mission Control.
+- Seeking moves the play position directly in Music, Spotify and QuickTime (5 seconds a step). Elsewhere it presses ← and →, which YouTube and most web players treat as 5 seconds.
+- Normal use is left alone: scrolling that starts in the middle of the trackpad, right-clicks (a quick two-finger tap), pinching, the swipe in from the right for Notification Center, and anything with three or more fingers. Edges are also ignored for a moment after you type, so a resting palm can't change the volume.
+- **Settings ▸ Feel**: edge width, speed, reversed direction, the on-screen slider and the ticks. **Pause Edges** in the menu turns it all off for a while.
+- Brightness works on the Mac's own screen; external monitors aren't supported yet.
+
+**Permissions:** *Accessibility*, so the page under the pointer doesn't scroll while you slide, and to send the keys for seeking, tabs, undo and zoom. Edges reads where your fingers are on the trackpad and notes *that* a key was pressed (never which one). Nothing is recorded. Seeking in Music, Spotify or QuickTime asks once to control that app.
+
 ### 🎚 Switches
 
 **What it is:** The macOS settings that normally need a Terminal command, as switches with a tick, plus a list of programs using a port and a few fixes for when something gets stuck. Nothing is permanent: Mac Belt remembers how each setting was before you first changed it, and switching the gadget off puts everything back exactly as it was.
@@ -200,6 +227,7 @@ macOS 15.4+ asks before an app reads the clipboard in the background. After the 
 - Text Grab reads text on your Mac; its screenshot is never saved to disk.
 - Convert works on your Mac only, and never changes or overwrites the original files.
 - Mirror turns the camera on only while the mirror is showing, and never records.
+- Edges reads finger positions on the trackpad and when a key was last pressed (not which key). Nothing is stored.
 - Switches changes a macOS setting only when you click it, and keeps the original value in its settings file so it can put it back.
 - No analytics, no crash reporting, no account.
 - Settings are plain JSON in `~/Library/Application Support/MacBelt/`. Read them, edit them, delete them.

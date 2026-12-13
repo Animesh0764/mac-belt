@@ -23,6 +23,8 @@ public final class MicMuteGadget: Gadget {
 
     let model: Model
     private let context: GadgetContext
+    /// Edges' corners can ask for this gadget's main action.
+    private var quickAction: EventBus.Subscription?
     private(set) var controller: MicController!
     private var watcher: MicWatcher?
     private var hotkey: HotkeyCenter.Registration?
@@ -58,9 +60,12 @@ public final class MicMuteGadget: Gadget {
         indicator.onClick = { [weak self] in self?.setMuted(false) }
         registerHotkey()
         refreshUI()
+        quickAction = context.events.on(.quickAction(Self.info.id)) { [weak self] _ in self?.toggle() }
     }
 
     public func stop() {
+        quickAction?.cancel()
+        quickAction = nil
         // Off means off: never leave the mic muted with no sign on screen.
         controller?.restore()
         watcher?.stop()

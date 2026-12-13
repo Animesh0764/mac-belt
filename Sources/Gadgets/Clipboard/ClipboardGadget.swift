@@ -27,6 +27,8 @@ public final class ClipboardGadget: Gadget {
 
     let model: Model
     private let context: GadgetContext
+    /// Edges' corners can ask for this gadget's main action.
+    private var quickAction: EventBus.Subscription?
     let pasteboard: NSPasteboard
     private let storeURL: URL
     private(set) var store: ClipStore?
@@ -90,9 +92,12 @@ public final class ClipboardGadget: Gadget {
         }
         registerHotkey()
         prune()
+        quickAction = context.events.on(.quickAction(Self.info.id)) { [weak self] _ in self?.showHistory() }
     }
 
     public func stop() {
+        quickAction?.cancel()
+        quickAction = nil
         timer?.invalidate()
         timer = nil
         hotkey?.unregister()

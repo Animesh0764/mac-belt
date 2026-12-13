@@ -17,6 +17,8 @@ public final class ConvertGadget: Gadget {
     )
 
     private let context: GadgetContext
+    /// Edges' corners can ask for this gadget's main action.
+    private var quickAction: EventBus.Subscription?
     private var settings: ConvertSettings
     private var running = false
     private var pending: [URL] = []
@@ -50,9 +52,12 @@ public final class ConvertGadget: Gadget {
         button.onChoose = { [weak self] action in self?.choose(action) }
         button.onCancel = { [weak self] in self?.cancel() }
         if settings.showButton { showButton() }
+        quickAction = context.events.on(.quickAction(Self.info.id)) { [weak self] _ in guard let self else { return }; self.setButtonVisible(!self.settings.showButton) }
     }
 
     public func stop() {
+        quickAction?.cancel()
+        quickAction = nil
         running = false
         pending = []
         setPhase(.idle)

@@ -18,6 +18,10 @@ public extension BeltEvent {
     /// Awake started / ended. info["reason"] describes why.
     static let awakeStarted: BeltEvent = "awake.started"
     static let awakeEnded: BeltEvent = "awake.ended"
+
+    /// Ask a gadget to do what its shortcut does (show Mirror, start Text Grab...). Sent by Edges' corners.
+    /// Nobody listening means that gadget is off.
+    static func quickAction(_ gadgetID: String) -> BeltEvent { BeltEvent("quick-action.\(gadgetID)") }
 }
 
 @MainActor

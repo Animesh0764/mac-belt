@@ -53,10 +53,15 @@ let package = Package(
         .target(name: "ConvertCore"),
         .target(name: "ConvertGadget", dependencies: ["BeltKit", "ConvertCore"], path: "Sources/Gadgets/Convert"),
 
+        // ── Edges ─────────────────────────────────────────────────────────────
+        // Edge strips, slide and hold rules, levels and steps, settings. No AppKit, no trackpad.
+        .target(name: "EdgesCore"),
+        .target(name: "EdgesGadget", dependencies: ["BeltKit", "EdgesCore"], path: "Sources/Gadgets/Edges"),
+
         // The menu bar app: status item, gallery, settings, support window.
         .executableTarget(name: "MacBeltApp",
                           dependencies: ["BeltKit", "AwakeGadget", "ClipboardGadget", "MicMuteGadget", "ShelfGadget", "TextGrabGadget",
-                                         "SwitchesGadget", "MirrorGadget", "ConvertGadget"]),
+                                         "SwitchesGadget", "MirrorGadget", "ConvertGadget", "EdgesGadget"]),
 
         .testTarget(name: "BeltKitTests", dependencies: ["BeltKit"]),
         .testTarget(name: "AwakeCoreTests", dependencies: ["AwakeCore"]),
@@ -69,5 +74,6 @@ let package = Package(
         .testTarget(name: "SwitchesTests", dependencies: ["SwitchesGadget", "SwitchesCore", "BeltKit"]),
         .testTarget(name: "MirrorTests", dependencies: ["MirrorGadget", "MirrorCore", "BeltKit"]),
         .testTarget(name: "ConvertTests", dependencies: ["ConvertGadget", "ConvertCore", "BeltKit"]),
+        .testTarget(name: "EdgesTests", dependencies: ["EdgesGadget", "EdgesCore", "BeltKit"]),
     ]
 )

@@ -24,6 +24,8 @@ public final class ShelfGadget: Gadget {
 
     let model: Model
     private let context: GadgetContext
+    /// Edges' corners can ask for this gadget's main action.
+    private var quickAction: EventBus.Subscription?
     private var tracker = DragShakeTracker()
     private var timer: Timer?
     private var fastMode = false
@@ -53,9 +55,12 @@ public final class ShelfGadget: Gadget {
         }
         registerHotkey()
         updateWatching()
+        quickAction = context.events.on(.quickAction(Self.info.id)) { [weak self] _ in self?.toggleShelf() }
     }
 
     public func stop() {
+        quickAction?.cancel()
+        quickAction = nil
         timer?.invalidate()
         timer = nil
         hotkey?.unregister()

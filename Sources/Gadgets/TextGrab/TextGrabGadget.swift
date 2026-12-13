@@ -24,6 +24,8 @@ public final class TextGrabGadget: Gadget {
 
     let model: Model
     private let context: GadgetContext
+    /// Edges' corners can ask for this gadget's main action.
+    private var quickAction: EventBus.Subscription?
     private var hotkey: HotkeyCenter.Registration?
     private var settingsSink: AnyCancellable?
     private var askedForPermission = false
@@ -64,9 +66,12 @@ public final class TextGrabGadget: Gadget {
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.settingsChanged(new) } }
         }
         registerHotkey()
+        quickAction = context.events.on(.quickAction(Self.info.id)) { [weak self] _ in self?.grab() }
     }
 
     public func stop() {
+        quickAction?.cancel()
+        quickAction = nil
         running = false
         hotkey?.unregister()
         hotkey = nil
